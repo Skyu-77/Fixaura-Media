@@ -93,10 +93,7 @@ img,svg{display:block;max-width:100%}a{color:inherit;text-decoration:none}ul{lis
 .tagnote{font-size:11px;color:#86868b;margin-top:12px}
 </style>
 <section id="reel"><div class="wrap">
-  <div class="show rv">
-    <svg class="bgart" viewBox="0 0 1000 440" preserveAspectRatio="xMidYMid slice" fill="none"><circle cx="820" cy="80" r="190" fill="#06A6FE" opacity=".16"/><circle cx="140" cy="400" r="210" fill="#06A6FE" opacity=".12"/>
-      <g opacity=".9"><rect x="70" y="70" width="250" height="150" rx="16" fill="#0f1c2e" stroke="#1f3a5a"/><path d="M90 190l50-40 40 25 60-60 60 30" stroke="#06A6FE" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="680" y="220" width="250" height="150" rx="16" fill="#0f1c2e" stroke="#1f3a5a"/><g fill="#06A6FE"><rect x="710" y="310" width="24" height="40" rx="5"/><rect x="748" y="285" width="24" height="65" rx="5" opacity=".6"/><rect x="786" y="262" width="24" height="88" rx="5"/><rect x="824" y="280" width="24" height="70" rx="5" opacity=".6"/><rect x="862" y="244" width="24" height="106" rx="5"/></g></g></svg>
-    <button class="pb" id="pbtn" type="button"><i></i><span class="lab">Watch showreel</span></button>
+  <div class="show rv" id="sh"><video id="rvid" src="showreel.mp4" poster="showreel.jpg" loop playsinline preload="metadata"></video><button class="pb" id="pbtn" type="button" aria-label="Play showreel"><i></i><span class="lab">Watch showreel</span></button><button class="sb" id="rsb" type="button" aria-label="Turn sound on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path class="x" d="M16 9l5 6M21 9l-5 6"/><path class="w" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg></button>
   </div>
   
 </div></section>
@@ -336,6 +333,17 @@ a:focus-visible,button:focus-visible,[role=button]:focus-visible,input:focus-vis
 @keyframes stayflow{to{background-position:-250% 0}}
 @media(prefers-reduced-motion:reduce){.hl em{animation:none}}
 </style>
+<style>
+/* showreel video */
+.show{aspect-ratio:16/9;min-height:0;cursor:pointer}
+.show video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;background:#0a0d14}
+.show .pb{padding:6px 16px 6px 6px;gap:10px;z-index:2;font-size:11px;background:rgba(10,13,20,.62)}
+.show .pb .lab{font-size:11px;letter-spacing:.07em}
+.show .pb i{width:34px;height:34px}.show .pb i::after{border-left-width:11px;border-top-width:7px;border-bottom-width:7px;margin-left:3px}
+.show.playing .pb{display:none}
+.show .sb{z-index:3}
+@media(max-width:700px){#reel .show{aspect-ratio:16/9;height:auto;min-height:0}.show .pb{padding:5px 14px 5px 5px}.show .pb i{width:30px;height:30px}}
+</style>
 <script>
 /* ===== EDIT YOUR DETAILS HERE ===== */
 const CONFIG={whatsapp:'917722041659',email:'fixauramedia@gmail.com',phone:['+917722041659','+919325853200'],address:'Chhatrapati Sambhajinagar',city:'Maharashtra, India',instagram:'https://www.instagram.com/fixauramedia',youtube:'https://www.youtube.com/@FixauraMedia',facebook:'https://www.facebook.com/share/1FBKXXiuPN/'};
@@ -359,7 +367,15 @@ $('#qp').onclick=()=>{qi=(qi+qs.length-1)%qs.length;rq()};$('#qn2').onclick=()=>
 $$('[data-soc]').forEach(a=>{const u=C[a.dataset.soc];if(u){a.href=u;a.target='_blank';a.rel='noopener'}else a.addEventListener('click',e=>e.preventDefault())});
 const wa=C.whatsapp&&C.whatsapp.replace(/\D/g,'');if(wa){const w=$('#wa');w.href='https://wa.me/'+wa+'?text='+encodeURIComponent('Hi Fixaura Media, I would like to know more about your services.');w.classList.add('on')}}
 /* showreel button -> plays the S-01 video */
-$('#pbtn').onclick=()=>$('#work').scrollIntoView({behavior:'smooth'});
+{const sh=$('#sh'),sv=$('#rvid'),pb=$('#pbtn'),rs=$('#rsb');
+const setS=()=>{rs.classList.toggle('on',!sv.muted);rs.setAttribute('aria-label',sv.muted?'Turn sound on':'Mute video')};
+const go=()=>{const p=sv.play();if(p&&p.catch)p.catch(()=>{})};
+sv.muted=true;setS();
+sv.addEventListener('play',()=>sh.classList.add('playing'));sv.addEventListener('pause',()=>sh.classList.remove('playing'));
+pb.onclick=e=>{e.stopPropagation();sv.muted=false;setS();go()};
+sh.addEventListener('click',e=>{if(e.target.closest('.sb')||e.target.closest('.pb'))return;if(sv.paused){go()}else sv.pause()});
+rs.onclick=e=>{e.stopPropagation();sv.muted=!sv.muted;setS()};
+new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting&&!sv.paused)sv.pause()}),{threshold:.2}).observe(sh)}
 
 /* services dropdown */
 {const dd=$('.dd'),ddb=$('#ddb');const set=o=>{dd.classList.toggle('open',o);ddb.setAttribute('aria-expanded',o)};
