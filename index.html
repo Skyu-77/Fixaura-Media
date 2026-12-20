@@ -212,6 +212,65 @@ img,svg{display:block;max-width:100%}a{color:inherit;text-decoration:none}ul{lis
 .bi.on p{max-height:80px;opacity:1;margin-top:8px}.bi.on h3{color:var(--blue)}.bi.on::before{content:"";position:absolute;left:-31px;top:20px;bottom:20px;width:2px;background:var(--blue)}
 @media(max-width:860px){.bd{grid-template-columns:1fr;padding:50px 28px;gap:40px;border-radius:32px}.bl{padding-left:18px}.bi.on::before{left:-19px}}
 </style>
+<!-- PRICING -->
+<style>
+#pricing{padding:0 0 120px}
+.pr-top{display:grid;grid-template-columns:1.2fr 1fr;gap:60px;align-items:end;margin-bottom:40px}
+.pr-top .tg{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--blue-d);margin-bottom:16px}
+.pr-top h2{font-size:clamp(40px,6vw,84px);line-height:.95}
+.pr-top p{font-size:15px;color:var(--mut);max-width:420px}
+.pt{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 30px}
+.pt button{border:1px solid #d2d2d7;background:#fff;color:var(--ink);padding:10px 20px;border-radius:999px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;transition:.3s var(--ease)}.pt button:hover{border-color:var(--ink)}.pt button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.pp-g{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.pp-g[hidden]{display:none!important}
+.pc{display:flex;flex-direction:column;background:var(--bg);border-radius:32px;padding:38px 34px;transition:transform .4s var(--ease),box-shadow .4s var(--ease)}
+.pc:hover{transform:translateY(-6px);box-shadow:0 30px 60px -34px rgba(0,30,60,.4)}
+.pc .pn{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--blue-d)}
+.pc .pv{display:flex;align-items:baseline;gap:8px;margin:14px 0 6px}.pc .pv b{font-size:clamp(34px,3.4vw,46px);line-height:1}.pc .pv span{font-size:13px;color:var(--mut)}
+.pc .pd{font-size:14px;color:var(--mut);margin-bottom:22px;min-height:42px}
+.pc ul{display:flex;flex-direction:column;gap:11px;border-top:1px solid #d9d9de;padding-top:22px;margin-bottom:28px;flex:1}
+.pc li{position:relative;padding-left:26px;font-size:14px;line-height:1.45}
+.pc li::before{content:"";position:absolute;left:0;top:3px;width:15px;height:15px;border-radius:50%;background:var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.3 2.3 4.7-4.8' fill='none' stroke='%230a0d14' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat}
+.pc li.pl{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);padding-left:0;margin-top:6px}.pc li.pl::before{display:none}
+.pc .pill{justify-content:center}
+.pc.dk{background:var(--dark);color:#fff}.pc.dk .pd,.pc.dk .pv span,.pc.dk li.pl{color:#a1a1a6}.pc.dk .pn{color:var(--blue)}.pc.dk ul{border-color:rgba(255,255,255,.14)}
+.pi{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:22px}
+.pi>div{border:1px solid #e5e5ea;border-radius:28px;padding:30px 34px}
+.pi h3{font-size:14px;margin-bottom:16px}
+.pi ul{display:flex;flex-wrap:wrap;gap:10px}.pi ul.cl li{padding:8px 16px;border-radius:999px;background:var(--bg);font-size:13px;font-weight:500}
+.pi ul.nt{flex-direction:column;gap:9px}.pi ul.nt li{font-size:13.5px;color:var(--mut);padding-left:16px;position:relative}.pi ul.nt li::before{content:"";position:absolute;left:0;top:9px;width:5px;height:5px;border-radius:50%;background:var(--blue)}
+.pfn{font-size:12px;color:var(--mut);margin-top:16px}
+@media(max-width:960px){.pr-top{grid-template-columns:1fr;gap:20px;margin-bottom:28px}.pp-g{grid-template-columns:1fr}.pi{grid-template-columns:1fr}}
+@media(max-width:700px){#pricing{padding:0 0 70px}.pc{padding:30px 26px;border-radius:26px}.pi>div{padding:26px}}
+</style>
+<section id="pricing"><div class="wrap">
+  <div class="pr-top rv"><div><span class="tg">Pricing</span><h2 class="disp">Our plans</h2></div><p>Pick the video volume that fits your brand. Every plan is monthly, and the extras listed on each card come with it.</p></div>
+  <div class="pt rv" role="group" aria-label="Choose a plan type"><button type="button" data-p="ig" aria-pressed="true">Instagram content</button><button type="button" data-p="yt" aria-pressed="false">YouTube content</button></div>
+
+  <div class="pp-g rv" id="pp-ig">
+    <div class="pc"><span class="pn">Reels 15</span><div class="pv"><b class="disp">&#8377;25,000</b><span>per month</span></div><p class="pd">A steady monthly flow of Instagram reels.</p>
+      <ul><li>15 Instagram reels</li><li>Different hooks and content angles</li><li class="pl">Included free</li><li>Monthly content calendar</li><li>Captions for every video</li><li>Hashtag and keyword research</li><li>Monthly organic report</li></ul><a class="pill" href="#contact">Get this plan</a></div>
+    <div class="pc dk"><span class="pn">Reels + ad creatives</span><div class="pv"><b class="disp">&#8377;30,000</b><span>per month</span></div><p class="pd">Reels plus video ads for your campaigns.</p>
+      <ul><li>15 video reels</li><li>5 video ad creatives</li><li class="pl">Included free</li><li>Initial Instagram profile audit</li><li>Monthly content calendar</li><li>Captions for every video</li><li>Hashtag and keyword research</li><li>Festival-themed creative</li><li>Monthly organic performance report</li><li>Basic profile optimization</li><li>Initial growth consultation</li></ul><a class="pill solid" href="#contact">Get this plan</a></div>
+    <div class="pc"><span class="pn">Reels 30</span><div class="pv"><b class="disp">&#8377;45,000</b><span>per month</span></div><p class="pd">Higher volume for brands that post daily.</p>
+      <ul><li>30 Instagram reels</li><li>Different hooks and content angles</li><li class="pl">Included free</li><li>Monthly content calendar</li><li>Captions for every video</li><li>Hashtag and keyword research</li><li>Monthly organic report</li></ul><a class="pill" href="#contact">Get this plan</a></div>
+  </div>
+
+  <div class="pp-g rv" id="pp-yt" hidden>
+    <div class="pc"><span class="pn">Starter</span><div class="pv"><b class="disp">&#8377;15,000</b><span>per month</span></div><p class="pd">Long-form videos to get your channel going.</p>
+      <ul><li>5 long-form videos (6&ndash;8 min)</li><li>Custom thumbnails</li><li>Title options for every video</li><li>Editing, music and subtitles</li></ul><a class="pill" href="#contact">Get this plan</a></div>
+    <div class="pc dk"><span class="pn">Growth</span><div class="pv"><b class="disp">&#8377;40,000</b><span>per month</span></div><p class="pd">A regular upload schedule for a growing channel.</p>
+      <ul><li>15 long-form videos (8&ndash;12 min)</li><li>Thumbnails plus 4 alternates</li><li>Title options for every video</li><li>Editing, music and subtitles</li></ul><a class="pill solid" href="#contact">Get this plan</a></div>
+    <div class="pc"><span class="pn">Premium</span><div class="pv"><b class="disp">&#8377;80,000</b><span>per month</span></div><p class="pd">Full-scale content for personal brands.</p>
+      <ul><li>30 long-form videos (8&ndash;12 min)</li><li>Thumbnails plus 6 alternates</li><li>Title options for every video</li><li>Editing, music and subtitles</li><li>10 short-form videos</li></ul><a class="pill" href="#contact">Get this plan</a></div>
+  </div>
+  <p class="pfn" id="pf-yt" hidden>Every YouTube plan also includes a channel audit, a YouTube SEO pack, a monthly content calendar and a monthly channel performance report.</p>
+
+  <div class="pi rv">
+    <div><h3 class="disp">Good to know</h3><ul class="nt"><li>Shoot dates and number of shoot days are agreed in advance.</li><li>Revision rounds and feedback timelines are set in the service agreement.</li><li>Scripts, claims and permissions are reviewed and approved by you before publishing.</li></ul></div>
+    <div><h3 class="disp">Charged separately</h3><ul class="nt"><li>GST, where applicable.</li><li>Travel outside the agreed area.</li><li>Extra shoots and additional services.</li></ul></div>
+  </div>
+</div></section>
+
 <section id="benefit"><div class="wrap"><div class="bd rv">
   <div><h2 class="disp">How we make your videos</h2><p class="s">From first idea to final file, a simple process designed to highlight what makes your brand worth choosing.</p><a class="pill" href="#contact">Get a quote</a></div>
   <div class="bl" id="bl">
@@ -412,6 +471,9 @@ const mq=window.matchMedia('(max-width:700px)');let cf='all';
 const apply=()=>{items.forEach(w=>{w.hidden=cf==='all'?(w.classList.contains('x')&&!(w.classList.contains('mo')&&mq.matches)):w.dataset.cat!==cf;if(w.hidden)w.querySelector('video').pause()});sync()};
 
 $$('.flt button').forEach(b=>b.onclick=()=>{$$('.flt button').forEach(x=>x.setAttribute('aria-pressed',x===b));cf=b.dataset.f;apply()});apply();(mq.addEventListener?mq.addEventListener('change',apply):mq.addListener(apply))}
+</script>
+<script>
+(function(){var b=document.querySelectorAll('.pt button');b.forEach(function(x){x.onclick=function(){b.forEach(function(y){y.setAttribute('aria-pressed',y===x)});var yt=x.dataset.p==='yt';document.getElementById('pp-ig').hidden=yt;document.getElementById('pp-yt').hidden=!yt;document.getElementById('pf-yt').hidden=!yt}})})();
 </script>
 </body>
 </html>
