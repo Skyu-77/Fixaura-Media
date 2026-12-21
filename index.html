@@ -390,6 +390,7 @@ $$('.flt button').forEach(b=>b.onclick=()=>{$$('.flt button').forEach(x=>x.setAt
 /* in-page links: always land exactly on the section, horizontal scroll reset, re-check after late layout shifts */
 (function(){
  function top(el){return el.id==='top'?0:el.getBoundingClientRect().top+window.pageYOffset}
+ function clean(){try{history.replaceState(null,'',location.pathname+location.search)}catch(_){}}
  function jump(el,smooth){window.scrollTo({left:0,top:top(el),behavior:smooth?'smooth':'instant'})}
  function settle(el){[600,1300,2200].forEach(function(t){setTimeout(function(){var d=el.id==='top'?window.pageYOffset:el.getBoundingClientRect().top;if(Math.abs(d)>3||window.pageXOffset)jump(el,false)},t)})}
  document.addEventListener('click',function(e){
@@ -397,10 +398,10 @@ $$('.flt button').forEach(b=>b.onclick=()=>{$$('.flt button').forEach(x=>x.setAt
   var h=a.getAttribute('href');if(h.length<2)return;
   var el=document.getElementById(h.slice(1));if(!el)return;
   e.preventDefault();jump(el,true);
-  try{history.replaceState(null,'',h)}catch(_){}
+  clean();
   settle(el)
  });
- function onHash(){var h=location.hash;if(h.length<2)return;var el=document.getElementById(decodeURIComponent(h.slice(1)));if(!el)return;jump(el,false);settle(el)}
+ function onHash(){var h=location.hash;if(h.length<2)return;var el=document.getElementById(decodeURIComponent(h.slice(1)));if(!el)return;jump(el,false);settle(el);clean()}
  window.addEventListener('load',onHash);
  window.addEventListener('hashchange',onHash)
 })();
