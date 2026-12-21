@@ -17,7 +17,7 @@
 <style>
 :root{--ink:#1d1d1f;--mut:#6e6e73;--blue:#06A6FE;--blue-d:#0288da;--sky:#cbe9ff;--bg:#f5f5f7;--dark:#0b0b0d;--ease:cubic-bezier(.2,.8,.2,1)}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;overflow-x:clip}
+html{scroll-behavior:smooth;overflow-x:clip}section,footer{scroll-margin-top:0}
 body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Inter','Helvetica Neue',Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.55;overflow-x:clip;-webkit-font-smoothing:antialiased}
 img,svg{display:block;max-width:100%}a{color:inherit;text-decoration:none}ul{list-style:none}button{font:inherit}
 .wrap{width:min(1200px,92%);margin:0 auto}
@@ -386,6 +386,24 @@ const mq=window.matchMedia('(max-width:700px)');let cf='all';
 const apply=()=>{items.forEach(w=>{w.hidden=cf==='all'?(w.classList.contains('x')&&!(w.classList.contains('mo')&&mq.matches)):w.dataset.cat!==cf;if(w.hidden)w.querySelector('video').pause()});sync()};
 
 $$('.flt button').forEach(b=>b.onclick=()=>{$$('.flt button').forEach(x=>x.setAttribute('aria-pressed',x===b));cf=b.dataset.f;apply()});apply();(mq.addEventListener?mq.addEventListener('change',apply):mq.addListener(apply))}
+
+/* in-page links: always land exactly on the section, horizontal scroll reset, re-check after late layout shifts */
+(function(){
+ function top(el){return el.id==='top'?0:el.getBoundingClientRect().top+window.pageYOffset}
+ function jump(el,smooth){window.scrollTo({left:0,top:top(el),behavior:smooth?'smooth':'instant'})}
+ function settle(el){[600,1300,2200].forEach(function(t){setTimeout(function(){var d=el.id==='top'?window.pageYOffset:el.getBoundingClientRect().top;if(Math.abs(d)>3||window.pageXOffset)jump(el,false)},t)})}
+ document.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;
+  var h=a.getAttribute('href');if(h.length<2)return;
+  var el=document.getElementById(h.slice(1));if(!el)return;
+  e.preventDefault();jump(el,true);
+  try{history.replaceState(null,'',h)}catch(_){}
+  settle(el)
+ });
+ function onHash(){var h=location.hash;if(h.length<2)return;var el=document.getElementById(decodeURIComponent(h.slice(1)));if(!el)return;jump(el,false);settle(el)}
+ window.addEventListener('load',onHash);
+ window.addEventListener('hashchange',onHash)
+})();
 </script>
 </body>
 </html>
